@@ -24,7 +24,7 @@
     "copyright": "© 2026 AK Business. Alle Rechte vorbehalten.",
     "files": ["main.js", "app/**/*"],
     "directories": { "output": "dist", "buildResources": "build" },
-    "win": { "icon": "build/icon.png", "artifactName": "TrueCheckout-${version}-Windows-${arch}-${target}.${ext}" },
+    "win": { "icon": "build/icon.png", "artifactName": "TrueCheckout-${version}-Windows-Setup.${ext}" },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "True Checkout" },
     "portable": { "artifactName": "TrueCheckout-${version}-Windows-portable.${ext}" },
     "mac": { "icon": "build/icon.png", "category": "public.app-category.sports", "artifactName": "TrueCheckout-${version}-macOS-${arch}.${ext}",
