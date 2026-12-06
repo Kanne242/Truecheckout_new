@@ -3,6 +3,10 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versionsnummer für das Release'
+        default: 'v1.0.0'
 permissions:
   contents: write
 jobs:
@@ -65,7 +69,6 @@ jobs:
             native/electron/dist/*.dmg
             TrueCheckout-iOS-Xcode-Projekt.zip
   release:
-    if: startsWith(github.ref, 'refs/tags/')
     needs: [android, windows, macos]
     runs-on: ubuntu-latest
     steps:
@@ -73,7 +76,9 @@ jobs:
         with: { path: out, merge-multiple: true }
       - uses: softprops/action-gh-release@v2
         with:
-          name: True Checkout ${{ github.ref_name }}
+          tag_name: ${{ github.event.inputs.version || github.ref_name }}
+          name: True Checkout ${{ github.event.inputs.version || github.ref_name }}
+          target_commitish: ${{ github.sha }}
           body: |
             True Checkout by AK Business – © 2026 AK Business. Alle Rechte vorbehalten.
             Android: TrueCheckout-Android.apk · Windows: Setup oder portable .exe · macOS: .dmg (Apple Silicon und Intel) · iOS: Xcode-Projekt
