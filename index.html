@@ -12,9 +12,18 @@
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0c0e0d">
 <title>True Checkout</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="author" content="AK Business">
+<meta name="copyright" content="© 2026 AK Business. Alle Rechte vorbehalten.">
+<!-- True Checkout · © 2026 AK Business. Alle Rechte vorbehalten. Vervielfältigung, Weitergabe und Bearbeitung nur mit schriftlicher Genehmigung. -->
 <style>
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
 /* VOICE: Kneipe nachts am Oche – konzentriert, kontrastreich, Zahlen zuerst.
    IDEA: Die Anzeigetafel über dem Board – schwarze Tafel, Kreide-Weiß, Board-Rot und -Grün.
    PICTURE: Das Dartboard selbst ist Eingabe und Bild; Zahlen in großen Condensed-Ziffern.
@@ -144,6 +153,13 @@ details.pair summary{cursor:pointer;font-weight:600;min-height:28px}
 #rvw{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(42vw,300px);z-index:15;border-radius:12px;overflow:hidden;border:2px solid var(--sis);background:#000;box-shadow:0 10px 30px #000a}
 #rvw video{display:block;width:100%}
 #rvw button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;background:#000b;color:#fff}
+.pro{display:inline-block;font:700 11px/1 Barlow,sans-serif;letter-spacing:.06em;background:var(--sis);color:#111;border-radius:6px;padding:3px 6px;margin-left:6px;vertical-align:middle}
+.tile.lock{opacity:.78}
+.foot{margin:36px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 14px}
+.foot a,.foot button{color:var(--mut);text-decoration:underline;font-size:13px;padding:0}
+.legal h2{font-size:22px;margin-top:28px}.legal h3{font:700 17px/1.3 Barlow,sans-serif;margin:18px 0 4px}.legal p,.legal li{max-width:72ch}
+.ph{background:#4a3a10;color:#ffe08a;padding:0 4px;border-radius:4px}
+.lockbox{background:var(--pan2);border:1px dashed var(--sis);border-radius:14px;padding:16px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);opacity:0;background:var(--sis);color:#111;padding:10px 18px;border-radius:999px;font-weight:700;transition:.25s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 .pulse{animation:p .5s ease}
@@ -491,12 +507,14 @@ function stats(){const names=Object.keys(DB.profiles);if(!statP||!DB.profiles[st
   else opt=`<p class="mut">Ab 25 Darts, die du per Board-Eingabe mit bekanntem Ziel wirfst (z. B. X01 über 170 Rest, Around the Clock, 99 Darts at XX), berechnet der Optimierer deinen besten Zielpunkt. Bisher: ${A.length}.</p>`;
   $('#app').innerHTML=`<h1>Statistik</h1><div class="row">${names.map(n=>`<button class="chip ${n===statP?'on':''}" data-act="sp" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>
   <h2>Überblick</h2><div class="kpis">${[['X01 Ø (3 Darts)',xa],['First 9 Ø',f9],['Checkout-Quote',co],['Cricket MPR',mpr],['180er',sum(X,'t180')],['140+',sum(X,'t140')],['100+',sum(X,'t100')],['High Finish',hf],['Spiele',gs.length],['Siege (Mehrspieler)',wins.length?wins.filter(e=>e.won).length+'/'+wins.length:'–']].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
-  <div class="two"><div><h2>Heatmap</h2><div class="panel">${boardSVG('hm',pr.xy.slice(-600).map(r=>`<circle cx="${r[0]}" cy="${r[1]}" r="3.2" fill="#ffd23f" fill-opacity=".55"/>`))}<p class="small mut">Letzte ${Math.min(600,pr.xy.length)} Darts aus der Board-Eingabe.</p></div></div>
-  <div><h2>Zielpunkt-Optimierer</h2><div class="panel">${opt}<label class="f" style="margin-top:10px">Streuung simulieren<select id="sim"><option value="">Echte Daten</option>${[6,10,15,20,25,30,40].map(s=>`<option value="${s}" ${simSig===s?'selected':''}>σ ${s} mm</option>`).join('')}</select></label></div>
+  <div class="two"><div><h2>Heatmap</h2><div class="panel">${!isPro()?'<div class="lockbox">Heatmap, Zielpunkt-Optimierer und Doubles-Statistik gibt es in der Vollversion. <button class="btn" data-act="gopro" style="margin-top:8px">Mehr erfahren</button></div>':boardSVG('hm',pr.xy.slice(-600).map(r=>`<circle cx="${r[0]}" cy="${r[1]}" r="3.2" fill="#ffd23f" fill-opacity=".55"/>`))}<p class="small mut">Letzte ${Math.min(600,pr.xy.length)} Darts aus der Board-Eingabe.</p></div></div>
+  <div><h2>Zielpunkt-Optimierer</h2><div class="panel">${isPro()?opt:'<p class="mut">Nur in der Vollversion.</p>'}<label class="f" style="margin-top:10px">Streuung simulieren<select id="sim"><option value="">Echte Daten</option>${[6,10,15,20,25,30,40].map(s=>`<option value="${s}" ${simSig===s?'selected':''}>σ ${s} mm</option>`).join('')}</select></label></div>
    <h2>X01-Verlauf</h2><div class="panel">${last.length?last.map(e=>`<div class="bar"><span>${new Date(e.date).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</span><div><i style="width:${Math.min(100,e.pts/e.dt*3/1.2).toFixed(1)}%"></i></div><b>${(e.pts/e.dt*3).toFixed(1)}</b></div>`).join(''):'<p class="mut">Noch keine X01-Spiele.</p>'}</div></div></div>
-  <h2>Doubles</h2><div class="panel scroll">${dbl.length?`<table class="st"><tr><th>Double</th><th>Versuche</th><th>Treffer</th><th>Quote</th></tr>${dbl.map(([k,a])=>`<tr><td>${k==25?'Bull':'D'+k}</td><td>${a[0]}</td><td>${a[1]}</td><td>${Math.round(a[1]/a[0]*100)} %</td></tr>`).join('')}</table><p class="small mut">Der Checkout-Coach bevorzugt ab 6 Versuchen deine stärksten Doubles.</p>`:'<p class="mut">Noch keine Doppel-Versuche.</p>'}</div>`}
+  <h2>Doubles</h2><div class="panel scroll">${!isPro()?'<p class="mut">Nur in der Vollversion.</p>':dbl.length?`<table class="st"><tr><th>Double</th><th>Versuche</th><th>Treffer</th><th>Quote</th></tr>${dbl.map(([k,a])=>`<tr><td>${k==25?'Bull':'D'+k}</td><td>${a[0]}</td><td>${a[1]}</td><td>${Math.round(a[1]/a[0]*100)} %</td></tr>`).join('')}</table><p class="small mut">Der Checkout-Coach bevorzugt ab 6 Versuchen deine stärksten Doubles.</p>`:'<p class="mut">Noch keine Doppel-Versuche.</p>'}</div>`}
 function settings(){const s=DB.set;
-  $('#app').innerHTML=`<h1>Setup</h1><div class="two"><div class="panel"><h2 style="margin-top:0">Spiel</h2><div class="form">
+  $('#app').innerHTML=`<h1>Setup</h1><div class="panel" style="margin-bottom:14px"><h2 style="margin-top:0">Lizenz</h2><p><b>${licLabel()}</b>${LIC&&LIC.d?' · seit '+esc(LIC.d):''}</p>
+   ${isPro()?'<button class="btn" data-act="licdel">Lizenz von diesem Gerät entfernen</button>':`<label class="f">Lizenzschlüssel eingeben<textarea id="lk2" style="min-height:70px" placeholder="TC1.…"></textarea></label><div class="row" style="margin-top:8px"><button class="btn pri" data-act="licset">Vollversion aktivieren</button>${BUY_URL?`<a class="btn" href="${BUY_URL}" target="_blank" rel="noopener">Vollversion kaufen</a>`:''}</div>`}</div>
+   <div class="two"><div class="panel"><h2 style="margin-top:0">Spiel</h2><div class="form">
    <label class="f">Eingabe<select data-set="input"><option value="board" ${s.input==='board'?'selected':''}>Board antippen</option><option value="keys" ${s.input==='keys'?'selected':''}>Tastenfeld</option><option value="cam" ${s.input==='cam'?'selected':''}>Kamera</option></select></label>
    <label class="f">Caller (Sprachausgabe)<select data-set="caller"><option value="1" ${+s.caller?'selected':''}>An</option><option value="0" ${+s.caller?'':'selected'}>Aus</option></select></label>
    <label class="f">Dein Scoring-Feld<select data-set="aim">${[20,19,18].map(n=>`<option value="${n}" ${+s.aim===n?'selected':''}>T${n}</option>`).join('')}</select></label>
@@ -509,7 +527,54 @@ window.postMessage({type:'tc-takeout'}, '*')</pre>
    <p class="small mut">„takeout“ meldet, dass die Darts gezogen wurden, und beendet eine unvollständige Aufnahme.</p>
    <h2>Daten</h2><p class="small mut">Alles bleibt auf diesem Gerät. Zum Umziehen: Export kopieren, auf dem anderen Gerät einfügen.</p>
    <div class="row"><button class="btn" data-act="exp">Export kopieren</button><button class="btn" data-act="imp">Import</button></div>
-   <textarea id="io" placeholder="Hier Export-Daten einfügen und auf Import tippen" style="margin-top:10px"></textarea></div></div>`}
+   <textarea id="io" placeholder="Hier Export-Daten einfügen und auf Import tippen" style="margin-top:10px"></textarea></div></div>${foot()}`}
+
+/* ================= Lizenz & Rechtliches ================= */
+const APP_VER='1.0.0',BUY_URL='',PUBK={"kty":"EC","crv":"P-256","x":"uWu4IOfMvbiA9SQRViNneWFKOTWYheMJ3KusgAtSefE","y":"nrTdbEzFgC0NzjE_3psct7NjcnRCYZac93y1s6--RJI"};
+const IMPRESSUM={name:'',firma:'AK Business',strasse:'',ort:'',email:'',tel:''};
+const FREE=['x01','cricket','atc','countup','shanghai','killer'];
+let LIC=null;
+const isPro=()=>!!(LIC&&LIC.ok);
+function b64d(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0))}
+async function verifyKey(key){try{key=String(key||'').replace(/\s+/g,'');const m=key.match(/^TC1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);if(!m)return null;
+  if(!window.crypto||!crypto.subtle)return{err:'secure'};
+  const k=await crypto.subtle.importKey('jwk',PUBK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64d(m[2]),new TextEncoder().encode(m[1])))return null;
+  const p=JSON.parse(new TextDecoder().decode(b64d(m[1])));if(p.x&&Date.parse(p.x)<Date.now())return{err:'expired'};
+  return{key,ok:true,n:p.n,t:p.t,d:p.d,i:p.i}}catch(e){return null}}
+async function activate(key,quiet){const r=await verifyKey(key);
+  if(r&&r.ok){LIC=r;LS.set('tc.lic',key.replace(/\s+/g,''));if(!quiet){toast(r.t==='OWN'?'Inhaber-Lizenz aktiv – alle Funktionen frei':'Vollversion aktiviert – viel Spaß!',true);const k=$('#kov');if(k)k.hidden=true;render()}return true}
+  if(!quiet)toast(r&&r.err==='secure'?'Bitte True Checkout über den offiziellen Link oder die App öffnen':r&&r.err==='expired'?'Diese Lizenz ist abgelaufen':'Lizenzschlüssel ungültig – bitte genau so einfügen, wie du ihn bekommen hast',true);return false}
+function licLabel(){return!LIC?'Gratis-Version':LIC.t==='OWN'?'Inhaber-Lizenz · '+esc(LIC.n):'Vollversion · lizenziert für '+esc(LIC.n)}
+function needPro(what){if(isPro())return false;const k=$('#kov');
+  k.innerHTML=`<div class="ovb"><p class="mut" style="margin:0">${esc(what)} gehört zur</p><h2>Vollversion <span class="pro">PRO</span></h2>
+   <ul><li>Alle 24 Spiele inkl. aller Cricket-Varianten und Trainingsspiele</li><li>Kamera-Autoscoring mit Handy, iPhone, iPad oder Tablet</li><li>Handy als Kamera für PC und Mac</li><li>Online-Duelle mit Raumcode und Board-Video</li><li>Heatmap, Zielpunkt-Optimierer und Doubles-Statistik</li></ul>
+   <label class="f">Lizenzschlüssel<textarea id="lk" style="min-height:80px" placeholder="TC1.…"></textarea></label>
+   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="lic">Aktivieren</button>${BUY_URL?`<a class="btn" href="${BUY_URL}" target="_blank" rel="noopener">Vollversion kaufen</a>`:''}<button class="btn" data-act="kclose">Später</button></div>
+   ${BUY_URL?'':`<p class="small mut">Vollversion erhältlich bei AK Business${IMPRESSUM.email?' · '+esc(IMPRESSUM.email):''}.</p>`}</div>`;k.hidden=false;return true}
+const ph=(v,l)=>v?esc(v):`<span class="ph">[${l}]</span>`;
+function legal(){const I=IMPRESSUM;
+  $('#app').innerHTML=`<div class="legal"><h1>Rechtliches</h1><div class="row scroll"><a class="chip" href="#impressum">Impressum</a><a class="chip" href="#datenschutz">Datenschutz</a><a class="chip" href="#bedingungen">Nutzungsbedingungen</a></div>
+  <h2 id="impressum">Impressum</h2><p>Angaben gemäß § 5 DDG</p><p>${esc(I.firma)}<br>Inhaber: ${ph(I.name,'Vorname Nachname')}<br>${ph(I.strasse,'Straße Hausnummer')}<br>${ph(I.ort,'PLZ Ort')}</p>
+  <p>E-Mail: ${ph(I.email,'E-Mail-Adresse')}${I.tel?'<br>Telefon: '+esc(I.tel):''}</p><p>Verantwortlich für den Inhalt: ${ph(I.name,'Vorname Nachname')}, Anschrift wie oben.</p>
+  <h2 id="datenschutz">Datenschutzerklärung</h2>
+  <h3>1. Verantwortlicher</h3><p>Verantwortlich ist der im Impressum genannte Anbieter.</p>
+  <h3>2. Keine Konten, kein Tracking</h3><p>True Checkout benötigt keine Registrierung. Es werden keine Analyse- oder Werbe-Cookies und keine Tracking-Dienste verwendet. Profile, Statistiken, Einstellungen, die Kamera-Kalibrierung und der Lizenzschlüssel werden ausschließlich lokal auf deinem Gerät gespeichert (Browser-Speicher). Du kannst sie jederzeit über die Einstellungen deines Browsers oder durch Löschen der App entfernen.</p>
+  <h3>3. Kamera</h3><p>Das Kamerabild wird nur auf deinem Gerät ausgewertet, um Treffer zu erkennen. Es wird weder gespeichert noch an uns übertragen. Nur wenn du im Online-Duell aktiv „Video“ wählst, wird das Bild direkt an dein Gegenüber gesendet (Peer-to-Peer).</p>
+  <h3>4. Online-Duell und Kamera-Kopplung</h3><p>Für den Verbindungsaufbau wird der öffentliche Vermittlungsdienst PeerJS (0.peerjs.com) genutzt. Dabei werden deine IP-Adresse und eine zufällige Verbindungskennung verarbeitet. Spielstände und Würfe laufen anschließend direkt zwischen den Geräten (WebRTC). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der gewünschten Funktion). Ohne Nutzung der Online-Funktionen findet keine Verbindung statt.</p>
+  <h3>5. Bereitstellung der Web-App</h3><p>Die Web-Version wird über GitHub Pages (GitHub Inc., USA) ausgeliefert. Beim Abruf verarbeitet der Anbieter technisch notwendige Verbindungsdaten wie die IP-Adresse (Art. 6 Abs. 1 lit. f DSGVO). Schriften und Programmteile werden von dort mitgeliefert; es werden keine externen Schrift-Dienste geladen.</p>
+  <h3>6. Kauf der Vollversion</h3><p>Beim Kauf über einen Shop-Anbieter gelten zusätzlich dessen Datenschutzhinweise. Für die Zusendung des Lizenzschlüssels verarbeiten wir Name und E-Mail-Adresse (Art. 6 Abs. 1 lit. b DSGVO).</p>
+  <h3>7. Deine Rechte</h3><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</p>
+  <h2 id="bedingungen">Nutzungsbedingungen und Lizenz</h2>
+  <h3>1. Rechteinhaber</h3><p>True Checkout, einschließlich Software, Quellcode, Design, Grafiken, Name und Logo, ist urheberrechtlich geschützt. Alle Rechte liegen bei ${esc(I.firma)}${I.name?' ('+esc(I.name)+')':''}. Alle Rechte vorbehalten.</p>
+  <h3>2. Gratis-Version</h3><p>Du erhältst ein einfaches, nicht übertragbares Recht, die Gratis-Version für private Zwecke zu nutzen.</p>
+  <h3>3. Vollversion</h3><p>Mit dem Kauf erhältst du einen persönlichen Lizenzschlüssel und ein einfaches, zeitlich unbegrenztes, nicht übertragbares Nutzungsrecht für die Vollversion auf deinen eigenen Geräten. Die Weitergabe, der Verkauf oder die Veröffentlichung des Lizenzschlüssels ist nicht gestattet.</p>
+  <h3>4. Nicht erlaubt</h3><p>Ohne schriftliche Zustimmung des Rechteinhabers ist es nicht gestattet, die Software zu kopieren, weiterzuverkaufen, zu vermieten, öffentlich bereitzustellen, zu verändern, zurückzuentwickeln oder Urheber- und Lizenzhinweise zu entfernen, soweit dies nicht gesetzlich ausdrücklich erlaubt ist (§§ 69d, 69e UrhG).</p>
+  <h3>5. Kamera-Erkennung</h3><p>Die automatische Treffererkennung ist eine Beta-Funktion. Ihre Genauigkeit hängt von Gerät, Kamera, Licht und Aufbau ab; erkannte Werte sollten geprüft und bei Bedarf korrigiert werden.</p>
+  <h3>6. Haftung</h3><p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Im Übrigen haften wir nur bei Verletzung wesentlicher Pflichten und begrenzt auf den vorhersehbaren, typischen Schaden. Gesetzliche Gewährleistungsrechte bleiben unberührt.</p>
+  <h3>7. Schlussbestimmungen</h3><p>Es gilt das Recht der Bundesrepublik Deutschland. Zwingende Verbraucherschutzvorschriften deines Wohnsitzstaates bleiben unberührt.</p>
+  <p class="small mut">True Checkout ${APP_VER} · © 2026 ${esc(I.firma)} · Alle Rechte vorbehalten.</p></div>`}
+const foot=()=>`<div class="foot"><span>True Checkout ${APP_VER} · © 2026 AK Business · Alle Rechte vorbehalten</span><span>${licLabel()}</span><button data-act="legal">Impressum · Datenschutz · Nutzungsbedingungen</button></div>`;
 
 /* ================= Netz (Online & Kamera-Kopplung) ================= */
 const net={role:null,code:null,rp:null,gc:[],conn:null,prof:null,pp:null,pcode:null,cc:[],pend:null,joined:0,saved:0,cp:null,cconn:null};
@@ -518,7 +583,7 @@ const isMine=p=>net.role?(p.own||'h')===net.role:true;
 const canInput=()=>!!st&&!st.over&&!st.pl[st.cur].bot&&isMine(st.pl[st.cur]);
 function input(d){if(!canInput())return;if(net.role==='g')return send({t:'dart',d:{s:d.s,m:d.m,x:d.x,y:d.y}});throwDart(d)}
 function genCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let k=0;k<5;k++)c+=a[Math.random()*a.length|0];return c}
-function loadPeer(){return window.Peer?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=res;s.onerror=()=>rej(new Error('PeerJS'));document.head.appendChild(s)})}
+function loadPeer(){return window.Peer?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=res;s.onerror=()=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';t.onload=res;t.onerror=()=>rej(new Error('PeerJS'));document.head.appendChild(t)};document.head.appendChild(s)})}
 function mkPeer(id){return loadPeer().then(()=>new Promise((res,rej)=>{const p=id?new Peer(id,PO()):new Peer(PO());const to=setTimeout(()=>rej(new Error('timeout')),15000);
   p.on('open',()=>{clearTimeout(to);res(p)});
   p.on('error',e=>{clearTimeout(to);if(!p.open)rej(e);else toast(e&&e.type==='peer-unavailable'?'Code nicht gefunden – bitte prüfen':'Verbindungsproblem ('+(e&&e.type||'?')+')',true)});
@@ -676,7 +741,7 @@ function attachCam(remote){CAM.allow=true;
 
 /* ================= Ansichten ================= */
 function nav(){document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('on',b.dataset.act===(['play','setup','wait','camdev'].includes(screen)?'home':screen)))}
-function render(){({home,setup,play,stats,settings,wait,camdev})[screen]();nav()}
+function render(){({home,setup,play,stats,settings,wait,camdev,legal})[screen]();nav()}
 let dip=null;
 function home(){const cats=[['x01','X01'],['cricket','Cricket'],['practice','Training'],['party','Party']],jc=(location.hash.match(/^#join-([A-Z0-9]+)/i)||[])[1]||'',cc=(location.hash.match(/^#cam-([A-Z0-9]+)/i)||[])[1]||'';
   const profs=Object.keys(DB.profiles);
@@ -685,10 +750,10 @@ function home(){const cats=[['x01','X01'],['cricket','Cricket'],['practice','Tra
   ${st&&!st.over?`<button class="resume" data-act="resume">▶ Laufendes Spiel fortsetzen · ${esc(G[st.gid].name)} · ${st.pl.map(p=>esc(p.name)).join(' vs ')}${net.role?' · online':''}</button>`:''}
   <h2>Online &amp; Kamera</h2><div class="grid">
    <div class="tile st2"><b>Online beitreten</b><span>Code vom Gastgeber eingeben.</span><input type="text" id="jc" value="${esc(jc)}" placeholder="Code, z. B. K7M2Q" maxlength="8" autocapitalize="characters"><select id="jn">${profs.map(n=>`<option>${esc(n)}</option>`).join('')}</select><button class="btn pri" data-act="join">Beitreten</button></div>
-   <div class="tile st2"><b>Online-Raum erstellen</b><span>Spiel unten wählen, Spieler und Regeln festlegen, dann „Online-Raum erstellen“. Dein Kumpel tritt mit dem Code bei.</span>${net.role?`<span class="onl ${peerOK()?'':'off'}">${net.role==='h'?'Raum '+net.code:'Online mit '+net.code}</span><button class="btn" data-act="leave">Online trennen</button>`:''}</div>
+   <div class="tile st2"><b>Online-Raum erstellen${isPro()?'':'<span class="pro">PRO</span>'}</b><span>Spiel unten wählen, Spieler und Regeln festlegen, dann „Online-Raum erstellen“. Dein Kumpel tritt mit dem Code bei.</span>${net.role?`<span class="onl ${peerOK()?'':'off'}">${net.role==='h'?'Raum '+net.code:'Online mit '+net.code}</span><button class="btn" data-act="leave">Online trennen</button>`:''}</div>
    <div class="tile st2"><b>Handy als Kamera</b><span>Dieses Gerät filmt das Board und schickt die Würfe an dein Spielgerät (PC, Mac, Tablet). Code steht dort unter Kamera → „Anderes Handy …“.</span><input type="text" id="cc" value="${esc(cc)}" placeholder="Kopplungscode" maxlength="8" autocapitalize="characters"><button class="btn" data-act="camjoin">Verbinden</button></div></div>
-  ${cats.map(([c,l])=>`<h2>${l}</h2><div class="grid">${Object.entries(G).filter(([,g])=>g.cat===c).map(([id,g])=>`<button class="tile" data-game="${id}"><b>${esc(g.name)}</b><span>${esc(g.desc)}</span></button>`).join('')}</div>`).join('')}
-  <p class="small mut" style="margin-top:28px">Installieren: Chrome/Edge (Windows, Mac, Android) → Symbol „App installieren“ in der Adressleiste. iPhone/iPad (Safari) → Teilen → „Zum Home-Bildschirm“. Mac Safari → Ablage → „Zum Dock hinzufügen“.</p>`}
+  ${cats.map(([c,l])=>`<h2>${l}</h2><div class="grid">${Object.entries(G).filter(([,g])=>g.cat===c).map(([id,g])=>{const lk=!isPro()&&!FREE.includes(id);return`<button class="tile ${lk?'lock':''}" data-game="${id}"><b>${esc(g.name)}${lk?'<span class="pro">PRO</span>':''}</b><span>${esc(g.desc)}</span></button>`}).join('')}</div>`).join('')}
+  <p class="small mut" style="margin-top:28px">Installieren: Chrome/Edge (Windows, Mac, Android) → Symbol „App installieren“ in der Adressleiste. iPhone/iPad (Safari) → Teilen → „Zum Home-Bildschirm“. Mac Safari → Ablage → „Zum Dock hinzufügen“.</p>${foot()}`}
 function setup(){const g=G[setupG];if(!sel)sel=(DB.set.last||[]).filter(p=>p.bot||DB.profiles[p.name]);if(!sel.length)sel=[{name:Object.keys(DB.profiles)[0]}];
   const so=DB.set['o_'+setupG]||{};
   $('#app').innerHTML=`<h1>${esc(g.name)}</h1><p class="mut">${esc(g.desc)}</p>
@@ -704,7 +769,7 @@ function setup(){const g=G[setupG];if(!sel)sel=(DB.set.last||[]).filter(p=>p.bot
     <p class="small mut">Online: Deine gewählten Spieler spielen an deinem Board, dein Kumpel kommt als weiterer Spieler dazu.</p></div></div>`}
 function keypad(){return`<div class="kp"><button class="md ${mod===2?'on':''}" data-act="mod" data-v="2">Double</button><button class="md ${mod===3?'on':''}" data-act="mod" data-v="3">Triple</button><button data-act="key" data-v="25">25</button><button data-act="key" data-v="50">Bull</button><button class="miss" data-act="key" data-v="0">Miss</button>
   ${range(1,20).map(n=>`<button data-act="key" data-v="${n}">${n}</button>`).join('')}</div>`}
-function play(){const g=G[st.gid],i=st.cur,multi=(+st.opts.legs||1)>1||(+st.opts.sets||1)>1,im=DB.set.input;
+function play(){const g=G[st.gid],i=st.cur,multi=(+st.opts.legs||1)>1||(+st.opts.sets||1)>1,im=DB.set.input==='cam'&&!isPro()?'board':DB.set.input;
   if(!$('#playroot')||$('#playroot').dataset.im!==im){$('#app').innerHTML=`<div class="playwrap" id="playroot" data-im="${im}"><div class="pcol" id="pcol"></div><div class="icol">
     <div class="imode">${[['board','Board'],['keys','Tasten'],['cam','Kamera']].map(([v,l])=>`<button class="${im===v?'on':''}" data-act="im" data-v="${v}">${l}</button>`).join('')}</div><div id="inp"></div>
     <div class="acts"><button class="btn" data-act="undo">↶ Zurück</button><button class="btn grn" data-act="next">Aufnahme beenden</button></div></div></div><div id="ovl"></div>`}
@@ -740,7 +805,7 @@ function startGame(){if(!sel.length)return toast('Mindestens einen Spieler wähl
   DB.set['o_'+setupG]=o;DB.set.last=sel;saveDB();newGame(setupG,sel.map(p=>Object.assign({},p)),o);screen='play';after();window.scrollTo(0,0);lockWake()}
 async function lockWake(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-game]');if(!b)return;const a=b.dataset.act,k=+b.dataset.k,n=b.dataset.n;
-  if(b.dataset.game){setupG=b.dataset.game;sel=null;return go('setup')}
+  if(b.dataset.game){const gid=b.dataset.game;if(!FREE.includes(gid)&&needPro(G[gid].name))return;setupG=gid;sel=null;return go('setup')}
   switch(a){
     case'home':if(st&&st.over&&!net.role)st=null;return go('home');
     case'stats':case'settings':return go(a);
@@ -752,14 +817,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data
     case'newp':{const v=($('#np').value||'').trim().slice(0,20);if(!v)return;if(!DB.profiles[v])DB.profiles[v]=newProf();saveDB();if(sel.length<8&&!sel.some(p=>p.name===v))sel.push({name:v});return render()}
     case'addbot':{if(sel.length>=8)return;const l=+$('#bl').value;let nm='Bot '+l,c=2;while(sel.some(p=>p.name===nm))nm='Bot '+l+' ('+c+++')';sel.push({name:nm,bot:1,lvl:l});return render()}
     case'start':return startGame();
-    case'host':return hostRoom();
+    case'host':if(needPro('Der Online-Raum'))return;return hostRoom();
     case'cancelhost':net.pend=null;leaveNet();return go('setup');
     case'copylink':{const l=b.dataset.l;try{navigator.clipboard.writeText(l).then(()=>toast('Link kopiert',true),()=>toast('Link markieren und kopieren',true))}catch(_){toast('Link markieren und kopieren',true)}return}
     case'join':return joinRoom($('#jc').value,$('#jn').value);
     case'leave':leaveNet();return render();
     case'camjoin':return camJoin($('#cc').value);
     case'camleave':CAM.stop();try{net.cp&&net.cp.destroy()}catch(_){}return go('home');
-    case'im':if(b.dataset.v!=='cam')CAM.stop();DB.set.input=b.dataset.v;saveDB();return render();
+    case'im':if(b.dataset.v==='cam'&&needPro('Das Kamera-Autoscoring'))return;if(b.dataset.v!=='cam')CAM.stop();DB.set.input=b.dataset.v;saveDB();return render();
     case'mod':mod=mod===+b.dataset.v?0:+b.dataset.v;if(!$('#kov').hidden)return openKov();return render();
     case'key':{if(!canInput())return;const v=+b.dataset.v;let d=v===0?{s:0,m:0}:v===50?{s:25,m:2}:v===25?{s:25,m:mod===2?2:1}:{s:v,m:mod||1};mod=0;$('#kov').hidden=true;return input(d)}
     case'kclose':$('#kov').hidden=true;mod=0;return;
@@ -772,7 +837,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data
     case'camcal':return CAM.calStart();
     case'camtake':return CAM.doTake(null);
     case'camfix':if(!st||!canInput()&&!(st.visit.length===0))return;if(net.role==='g')send({t:'undo'});else undo();return openKov();
-    case'pair':return pairCode();
+    case'pair':if(needPro('Handy als Kamera'))return;return pairCode();
+    case'lic':return activate(($('#lk')||{}).value||'');
+    case'licset':return activate(($('#lk2')||{}).value||'');
+    case'licdel':if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich entfernen?';return}LIC=null;LS.set('tc.lic',null);toast('Lizenz entfernt',true);return render();
+    case'legal':return go('legal');
+    case'gopro':return needPro('Die Profi-Statistik');
     case'install':if(dip){dip.prompt();dip=null;b.hidden=true}return;
     case'sp':statP=n;return render();
     case'delp':if(Object.keys(DB.profiles).length>1&&b.dataset.c==='1'){delete DB.profiles[n];saveDB();return render()}b.dataset.c='1';b.textContent='Löschen?';return;
@@ -782,12 +852,13 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.set){DB.set
   if(t.id==='camT'){CAM.T=+t.value;LS.set('tc.camT',CAM.T);CAM.ref=null}});
 window.addEventListener('resize',()=>CAM.draw());
 window.addEventListener('message',e=>{const m=e.data;if(!m||!st||st.over||screen!=='play'||typeof m!=='object')return;const ty=String(m.type||'').replace(/^oche-/,'tc-');
-  if(ty==='tc-dart'){if(m.x!=null)input(Object.assign(dartAt(+m.x,+m.y),{x:+m.x,y:+m.y}));else input({s:+m.s,m:+m.m})}
+  if(ty==='tc-dart'&&isPro()){if(m.x!=null)input(Object.assign(dartAt(+m.x,+m.y),{x:+m.x,y:+m.y}));else input({s:+m.s,m:+m.m})}
   if(ty==='tc-takeout')localTake()});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;const b=$('#instb');if(b)b.hidden=false});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='play')lockWake()});
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-window.TC=window.OCHE={G,newGame,throwDart,botDart,undo,route,dartAt,aimXY,endVisitManual,CAM,net,input,ap,homog,get st(){return st},set st(v){st=v}};
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='localhost'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+{const k=LS.get('tc.lic',null);if(k)activate(k,true).then(ok=>{if(ok)render()})}
+window.TC=window.OCHE={G,newGame,throwDart,botDart,undo,route,dartAt,aimXY,endVisitManual,CAM,net,input,ap,homog,activate,isPro,get st(){return st},set st(v){st=v}};
 if(/^#(join|cam)-/i.test(location.hash))screen='home';
 render();
 }

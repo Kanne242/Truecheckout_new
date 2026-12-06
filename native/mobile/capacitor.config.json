@@ -1,0 +1,8 @@
+{
+  "appId": "de.akbusiness.truecheckout",
+  "appName": "True Checkout",
+  "webDir": "www",
+  "backgroundColor": "#0c0e0d",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "limitsNavigationsToAppBoundDomains": false }
+}

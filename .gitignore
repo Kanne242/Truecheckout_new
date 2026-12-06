@@ -1,0 +1,7 @@
+node_modules/
+native/mobile/www/
+native/electron/app/
+native/electron/dist/
+.DS_Store
+*.key
+*Lizenz-Generator*

@@ -1,0 +1,23 @@
+{
+  "name": "true-checkout-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "True Checkout by AK Business – iOS & Android",
+  "author": "AK Business",
+  "license": "UNLICENSED",
+  "scripts": {
+    "web": "bash ../../scripts/copy-web.sh www",
+    "sync": "npm run web && npx cap sync",
+    "android": "npm run web && npx cap add android || true && npx cap sync android",
+    "ios": "npm run web && npx cap add ios || true && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.0",
+    "@capacitor/core": "9.1.0",
+    "@capacitor/ios": "9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.0",
+    "@capacitor/assets": "3.0.5"
+  }
+}
